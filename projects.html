@@ -47,49 +47,50 @@
               light on my desk that tracks my gaming time and tells me when to stop.</p>
             <p>A Python script on my PC detects when a game opens and sends a message to a Raspberry
               Pi over the campus network. The Pi times the session and lights three LEDs:
-              <strong>green</strong> at the start, <strong>yellow</strong> after one hour, and
-              <strong>flashing red</strong> after two. I built and tested it one step at a time,
+              green at the start, yellow after one hour, and
+              flashing red after two. I built and tested it one step at a time,
               using 10- and 20-second limits so I didn&rsquo;t have to wait hours.</p>
           </div>
           <figure class="dp-diagram">
-            <svg viewBox="0 0 860 260" role="img" aria-labelledby="blockdiag-title" style="width:100%;height:auto;display:block">
-          <title id="blockdiag-title">System block diagram: gaming PC sends start and stop messages over the network to a Raspberry Pi, which drives green, yellow and red LEDs</title>
-          <defs>
-            <marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
-              <path d="M0,0 L10,4 L0,8 Z" fill="#003057"></path>
-            </marker>
-          </defs>
-          <rect x="30" y="80" width="190" height="100" rx="8" fill="#fff" stroke="#003057" stroke-width="2"></rect>
-          <text x="125" y="120" text-anchor="middle" font-family="Georgia,serif" font-size="17" font-weight="bold" fill="#003057">Gaming PC</text>
-          <text x="125" y="145" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#4a5159">Python game detector</text>
-          <text x="125" y="163" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#4a5159">(psutil)</text>
-          <line x1="225" y1="130" x2="320" y2="130" stroke="#003057" stroke-width="2" marker-end="url(#arrow)"></line>
-          <text x="272" y="118" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#b3a369" font-weight="bold">start / stop</text>
-          <rect x="325" y="60" width="210" height="140" rx="8" fill="#003057" stroke="#003057" stroke-width="2"></rect>
-          <text x="430" y="100" text-anchor="middle" font-family="Georgia,serif" font-size="17" font-weight="bold" fill="#ffffff">Raspberry Pi</text>
-          <text x="430" y="126" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#d6cba5">network listener</text>
-          <text x="430" y="146" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#d6cba5">session timer</text>
-          <text x="430" y="166" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#d6cba5">GPIO output</text>
-          <line x1="540" y1="130" x2="635" y2="130" stroke="#003057" stroke-width="2" marker-end="url(#arrow)"></line>
-          <text x="587" y="118" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#b3a369" font-weight="bold">GPIO</text>
-          <rect x="640" y="80" width="190" height="100" rx="8" fill="#fff" stroke="#b3a369" stroke-width="3"></rect>
-          <text x="735" y="112" text-anchor="middle" font-family="Georgia,serif" font-size="17" font-weight="bold" fill="#003057">LED Circuit</text>
-          <circle cx="700" cy="145" r="9" fill="#2E9E4F"></circle>
-          <circle cx="735" cy="145" r="9" fill="#E8B10F"></circle>
-          <circle cx="770" cy="145" r="9" fill="#C8302A"></circle>
-          <text x="735" y="171" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#4a5159">0 h &middot; 1 h &middot; 2 h</text>
-          <text x="125" y="215" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#4a5159">1. Detection</text>
-          <text x="430" y="230" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#4a5159">2. Timing</text>
-          <text x="735" y="215" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#4a5159">3. Alert</text>
-        </svg>
-            <figcaption>How it works. Diagram by Thomas Nguyen.</figcaption>
+            <svg viewBox="0 0 600 150" role="img" aria-labelledby="blockdiag-title" style="width:100%;height:auto;display:block">
+              <title id="blockdiag-title">My PC sends start and stop messages to the Raspberry Pi, which turns on the LEDs</title>
+              <defs><marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 Z" fill="#1c1f23"></path></marker></defs>
+              <g fill="none" stroke="#1c1f23" stroke-width="2">
+                <rect x="10" y="45" width="140" height="60" rx="6"></rect>
+                <rect x="230" y="45" width="140" height="60" rx="6"></rect>
+                <rect x="450" y="45" width="140" height="60" rx="6"></rect>
+                <line x1="152" y1="75" x2="226" y2="75" marker-end="url(#arrow)"></line>
+                <line x1="372" y1="75" x2="446" y2="75" marker-end="url(#arrow)"></line>
+              </g>
+              <g font-family="sans-serif" font-size="16" fill="#1c1f23" text-anchor="middle">
+                <text x="80" y="81">My PC</text>
+                <text x="300" y="81">Raspberry Pi</text>
+                <text x="520" y="81">LEDs</text>
+              </g>
+              <g font-family="sans-serif" font-size="12" fill="#4a5159" text-anchor="middle">
+                <text x="189" y="64">start/stop</text>
+                <text x="409" y="64">GPIO</text>
+                <text x="80" y="125">sees a game open</text>
+                <text x="300" y="125">runs the timer</text>
+                <text x="520" y="125">green, yellow, red</text>
+              </g>
+            </svg>
+            <figcaption>How it works.</figcaption>
           </figure>
         </div>
 
         <div class="dp-media">
           <figure>
-            <video controls playsinline preload="metadata" poster="assets/img/demo-poster.jpg" src="assets/video/gaming-guardian-demo.mp4"></video>
-            <figcaption><strong>Demo:</strong> a game opens, then green, yellow, red.</figcaption>
+            <img src="assets/img/pi-network-error.jpg" alt="Terminal showing failed update errors on the campus network">
+            <figcaption>The network error that started it all.</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/img/pi-led-test-code.jpg" alt="Python LED test script open in the nano editor on the Raspberry Pi">
+            <figcaption>My first LED test script.</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/img/pi-gpio-wiring.jpg" alt="Jumper wires connected to the Raspberry Pi GPIO header next to the active cooler">
+            <figcaption>Wiring the GPIO pins.</figcaption>
           </figure>
           <figure>
             <video controls playsinline preload="metadata" poster="assets/img/led-test-poster.jpg" src="assets/video/led-test.mp4"></video>
@@ -100,45 +101,29 @@
             <figcaption>The Pi and LEDs next to my PC.</figcaption>
           </figure>
           <figure>
-            <img src="assets/img/pi-gpio-wiring.jpg" alt="Jumper wires connected to the Raspberry Pi GPIO header next to the active cooler">
-            <figcaption>Wiring the GPIO pins.</figcaption>
-          </figure>
-          <figure>
-            <img src="assets/img/pi-led-test-code.jpg" alt="Python LED test script open in the nano editor on the Raspberry Pi">
-            <figcaption>My first LED test script.</figcaption>
-          </figure>
-          <figure>
-            <img src="assets/img/pi-network-error.jpg" alt="Terminal showing failed update errors on the campus network">
-            <figcaption>The network error that started it all.</figcaption>
+            <video controls playsinline preload="metadata" poster="assets/img/demo-poster.jpg" src="assets/video/gaming-guardian-demo.mp4"></video>
+            <figcaption>The final demo: open a game and watch it go green, yellow, red.</figcaption>
           </figure>
         </div>
 
-        <div class="dp-cards">
-          <div class="dp-card">
-            <h3>Roadblocks</h3>
-            <ul>
-              <li><strong>Network:</strong> the Pi couldn&rsquo;t update until I set up campus eduroam.</li>
-              <li><strong>Wiring:</strong> every wire in the power rail shorted the pins together.</li>
-              <li><strong>Code:</strong> a missing colon, a <code>NameError</code>, and a red LED that wouldn&rsquo;t flash.</li>
-              <li><strong>Parts:</strong> no buzzer was available, so I kept it to LEDs.</li>
-            </ul>
-          </div>
-          <div class="dp-card">
-            <h3>Skills Gained</h3>
-            <ul>
-              <li>Breadboard circuits and current-limiting resistors</li>
-              <li>Raspberry Pi GPIO control</li>
-              <li>Python timers, threads, and sockets</li>
-              <li>Linux and enterprise Wi-Fi setup</li>
-              <li>Debugging hardware and software step by step</li>
-            </ul>
-          </div>
-          <div class="dp-card">
-            <h3>Final Thoughts</h3>
-            <p>The light works because it is in the room, not on the screen. I found I enjoy where
-              code meets real hardware, and it made the circuits side of ECE feel concrete.</p>
-            <p><strong>Next:</strong> start both scripts at boot and add a small display for session time.</p>
-          </div>
+        <div class="prose dp-outro">
+          <h3>What went wrong</h3>
+          <p>Honestly, a lot. The Pi couldn&rsquo;t even update at first because it wasn&rsquo;t
+            logged in to the campus Wi-Fi, so I ran it off my phone&rsquo;s hotspot until I got
+            eduroam working. Then nothing lit up because I had plugged every wire into the power
+            rail, which basically connected all the pins together. After that it was smaller stuff:
+            a missing colon, a <code>NameError</code>, a loose yellow LED, and a red light that
+            wouldn&rsquo;t blink. I also wanted a buzzer, but no makerspace had one.</p>
+
+          <h3>What I learned</h3>
+          <p>This was my first time wiring a circuit to something I programmed myself. I learned
+            how breadboards and resistors work, how to control pins on a Raspberry Pi, how to get
+            two devices to talk over a network, and mostly how to debug one piece at a time
+            instead of panicking. It made the circuits side of ECE feel a lot more real to me.</p>
+
+          <h3>What&rsquo;s next</h3>
+          <p>I want both scripts to start on their own when I turn things on, and maybe add a
+            small screen that shows how long I&rsquo;ve been playing.</p>
         </div>
       </section>
 
