@@ -39,81 +39,111 @@
 
       <div class="prose" id="screen-time-alert">
         <h2>Screen-Time Alert</h2>
-        <p><strong>ECE 1100 Discovery Project &middot; Fall 2026 &middot; Raspberry Pi, Python</strong></p>
+        <p><strong>ECE 1100 Discovery Project &middot; Fall 2026 &middot; Raspberry Pi, Python, circuits</strong></p>
 
-        <h3>The Problem</h3>
-        <p>I spend more time gaming than I mean to. It is quite easy to lose time staring at my
-           monitor when I should probably be doing something more productive. A common solution
-           would be to just look at the clock and set a time limit, yet, I don't listen. So I 
-           thought, why not just make a physical indicator that tells me when to stop.</p>
-        <h3>The Process</h3>
-        <p>I already had a Raspberry Pi, so I built the project around it. The Pi sits on my
-          desk next to my gaming PC and runs on its own. Because it is a separate device, I
-          cannot close it from the computer I am playing on. The PC it watches is one I built
-          myself, which I describe in the next project on this page.</p>
-        <p>The system has three parts. First, it detects when a game is running and how long I
-          have been playing. Second, it compares that time to the limit I set. Third, it turns
-          on an LED through the Pi&rsquo;s GPIO pins, and the light blinks faster the longer I
-          go past my limit.</p>
+        <h3>The Idea</h3>
+        <p>I game longer than I mean to, and on-screen timers are easy to ignore. My goal was a
+          physical light on my desk that tracks my gaming time and tells me when to stop.</p>
+
+        <h3>How It Works</h3>
+        <p>A Python script on my PC checks every few seconds whether a game is running and sends a
+          &ldquo;start&rdquo; or &ldquo;stop&rdquo; message to the Raspberry Pi over the campus
+          network. The Pi keeps the timer and drives three LEDs through its GPIO pins: green for a
+          normal session, yellow after one hour, and flashing red after two hours.</p>
       </div>
 
       <figure>
         <svg viewBox="0 0 860 260" role="img" aria-labelledby="blockdiag-title" style="width:100%;height:auto;background:#f7f5f0;border:1px solid #e2e0d9;border-radius:10px;display:block">
-          <title id="blockdiag-title">System block diagram: gaming PC sends session status to a Raspberry Pi, which drives an LED alert circuit</title>
+          <title id="blockdiag-title">System block diagram: gaming PC sends start and stop messages over the network to a Raspberry Pi, which drives green, yellow and red LEDs</title>
           <defs>
             <marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
               <path d="M0,0 L10,4 L0,8 Z" fill="#003057"></path>
             </marker>
           </defs>
-          <!-- PC -->
           <rect x="30" y="80" width="190" height="100" rx="8" fill="#fff" stroke="#003057" stroke-width="2"></rect>
           <text x="125" y="120" text-anchor="middle" font-family="Georgia,serif" font-size="17" font-weight="bold" fill="#003057">Gaming PC</text>
-          <text x="125" y="145" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#4a5159">session status</text>
-          <text x="125" y="163" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#4a5159">(process / uptime)</text>
-          <!-- arrow 1 -->
+          <text x="125" y="145" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#4a5159">Python game detector</text>
+          <text x="125" y="163" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#4a5159">(psutil)</text>
           <line x1="225" y1="130" x2="320" y2="130" stroke="#003057" stroke-width="2" marker-end="url(#arrow)"></line>
-          <text x="272" y="118" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#b3a369" font-weight="bold">network</text>
-          <!-- Pi -->
+          <text x="272" y="118" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#b3a369" font-weight="bold">start / stop</text>
           <rect x="325" y="60" width="210" height="140" rx="8" fill="#003057" stroke="#003057" stroke-width="2"></rect>
           <text x="430" y="100" text-anchor="middle" font-family="Georgia,serif" font-size="17" font-weight="bold" fill="#ffffff">Raspberry Pi</text>
-          <text x="430" y="126" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#d6cba5">Python timer logic</text>
-          <text x="430" y="146" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#d6cba5">threshold compare</text>
+          <text x="430" y="126" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#d6cba5">network listener</text>
+          <text x="430" y="146" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#d6cba5">session timer</text>
           <text x="430" y="166" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#d6cba5">GPIO output</text>
-          <!-- arrow 2 -->
           <line x1="540" y1="130" x2="635" y2="130" stroke="#003057" stroke-width="2" marker-end="url(#arrow)"></line>
           <text x="587" y="118" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#b3a369" font-weight="bold">GPIO</text>
-          <!-- LED circuit -->
           <rect x="640" y="80" width="190" height="100" rx="8" fill="#fff" stroke="#b3a369" stroke-width="3"></rect>
-          <text x="735" y="118" text-anchor="middle" font-family="Georgia,serif" font-size="17" font-weight="bold" fill="#003057">Alert Circuit</text>
-          <text x="735" y="142" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#4a5159">resistor + LED</text>
-          <text x="735" y="160" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#4a5159">escalating blink</text>
-          <!-- labels -->
+          <text x="735" y="112" text-anchor="middle" font-family="Georgia,serif" font-size="17" font-weight="bold" fill="#003057">LED Circuit</text>
+          <circle cx="700" cy="145" r="9" fill="#2E9E4F"></circle>
+          <circle cx="735" cy="145" r="9" fill="#E8B10F"></circle>
+          <circle cx="770" cy="145" r="9" fill="#C8302A"></circle>
+          <text x="735" y="171" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#4a5159">0 h &middot; 1 h &middot; 2 h</text>
           <text x="125" y="215" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#4a5159">1. Detection</text>
-          <text x="430" y="230" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#4a5159">2. Decision</text>
-          <text x="735" y="215" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#4a5159">3. Output</text>
+          <text x="430" y="230" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#4a5159">2. Timing</text>
+          <text x="735" y="215" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#4a5159">3. Alert</text>
         </svg>
         <figcaption>How the Screen-Time Alert works. Diagram by Thomas Nguyen.</figcaption>
       </figure>
 
       <div class="prose">
-        <p>The hardest part was not the code. It was deciding how the light should behave: how
-          bright it should be, how fast it should blink, and where it should sit on my desk so I
-          would notice it but not just cover it up. I also had to calculate the right resistor
-          for the LED instead of guessing.</p>
-        <p>I built the project in small steps and tested each one. First I got the Pi to blink
-          an LED, then I got the timer working, and then I connected it to my real PC.</p>
+        <h3>The Process</h3>
+        <p>I built it in small steps and tested each one: set up the Pi, connected it to campus
+          Wi-Fi, wired one LED, then all three, wrote the timer program, and finally connected
+          it to my PC. I tested with 10- and 20-second limits so I didn&rsquo;t have to wait hours.</p>
 
-        <h3>The Outcome</h3>
-        <p>When the light starts blinking, the reminder is in the room and not on the screen.
-          Ignoring it means choosing to sit next to a flashing light, which is much harder than
-          closing a pop-up. That small bit of friction is the whole point of the project. It is
-          a simple device, but it solves the problem in a way that a clock or a timer on my screen
-          never could.</p>
-        <p>I learned three things. Restating a problem can matter more than improving the
-          solution: a clock already told me the time, but it never got me to stop.
-          A physical object gets attention in a way software does not. And this was the first
-          time I picked a part from a calculation, wired it, and watched it work the way the math
-          said it would.</p>
+        <h3>Roadblocks</h3>
+        <ul>
+          <li><strong>Network:</strong> my first update failed because the Pi wasn&rsquo;t
+            logged in to the campus network. I used a phone hotspot, then set up eduroam with
+            GT&rsquo;s installer.</li>
+          <li><strong>Wiring:</strong> I plugged every wire into the breadboard&rsquo;s power
+            rail, which connected all the pins together and nothing lit. Learning how the rails
+            are connected fixed it.</li>
+          <li><strong>Debugging:</strong> a missing colon, a loose yellow LED, and a red light
+            that wouldn&rsquo;t flash each took testing one piece at a time to find.</li>
+        </ul>
+        <p>I also dropped a planned buzzer because no makerspace had one, which kept the circuit simpler.</p>
+      </div>
+
+      <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin:1.5rem 0">
+        <figure style="margin:0">
+          <img src="assets/img/pi-gpio-wiring.jpg" alt="Jumper wires connected to the Raspberry Pi GPIO header next to the active cooler">
+          <figcaption>Wiring the GPIO pins.</figcaption>
+        </figure>
+        <figure style="margin:0">
+          <img src="assets/img/pi-led-test-code.jpg" alt="Python LED test script open in the nano editor on the Raspberry Pi">
+          <figcaption>My first LED test script.</figcaption>
+        </figure>
+        <figure style="margin:0">
+          <img src="assets/img/pi-network-error.jpg" alt="Terminal showing failed update errors on the campus network">
+          <figcaption>The network error that started it all.</figcaption>
+        </figure>
+      </div>
+
+      <!-- DEMO VIDEO: replace this comment with your video, e.g.
+      <figure>
+        <video controls src="assets/video/demo.mp4" style="width:100%;border-radius:10px"></video>
+        <figcaption>Opening a game turns the alert on: green, yellow, then flashing red.</figcaption>
+      </figure>
+      -->
+
+      <div class="prose">
+        <h3>Skills Gained</h3>
+        <ul>
+          <li>Building breadboard circuits and choosing current-limiting resistors</li>
+          <li>Controlling hardware with Raspberry Pi GPIO pins</li>
+          <li>Writing Python programs with timers and threads</li>
+          <li>Sending messages between two devices over a network (sockets)</li>
+          <li>Setting up Linux and connecting to an enterprise Wi-Fi network</li>
+          <li>Debugging hardware and software one step at a time</li>
+        </ul>
+
+        <h3>Final Thoughts</h3>
+        <p>The light works because it is in the room, not on the screen. This project showed me
+          I enjoy the point where code meets real hardware, and it made the circuits side of
+          ECE feel concrete. Next, I want the scripts to start on their own at boot and add a
+          small display that shows my session time.</p>
       </div>
       <div class="prose" id="pc-build">
         <h2>Gaming PC Build</h2>
