@@ -37,23 +37,22 @@
           each semester.</p>
       </div>
 
-      <div class="prose" id="screen-time-alert">
+      <section id="screen-time-alert" class="dp">
         <h2>Screen-Time Alert</h2>
-        <p><strong>ECE 1100 Discovery Project &middot; Fall 2026 &middot; Raspberry Pi, Python, circuits</strong></p>
+        <p class="dp-meta">ECE 1100 Discovery Project &middot; Fall 2026 &middot; Raspberry Pi, Python, circuits</p>
 
-        <h3>The Idea</h3>
-        <p>I game longer than I mean to, and on-screen timers are easy to ignore. My goal was a
-          physical light on my desk that tracks my gaming time and tells me when to stop.</p>
-
-        <h3>How It Works</h3>
-        <p>A Python script on my PC checks every few seconds whether a game is running and sends a
-          &ldquo;start&rdquo; or &ldquo;stop&rdquo; message to the Raspberry Pi over the campus
-          network. The Pi keeps the timer and drives three LEDs through its GPIO pins: green for a
-          normal session, yellow after one hour, and flashing red after two hours.</p>
-      </div>
-
-      <figure>
-        <svg viewBox="0 0 860 260" role="img" aria-labelledby="blockdiag-title" style="width:100%;height:auto;background:#f7f5f0;border:1px solid #e2e0d9;border-radius:10px;display:block">
+        <div class="dp-intro">
+          <div class="prose">
+            <p>I game longer than I mean to, and on-screen timers are easy to ignore. So I built a
+              light on my desk that tracks my gaming time and tells me when to stop.</p>
+            <p>A Python script on my PC detects when a game opens and sends a message to a Raspberry
+              Pi over the campus network. The Pi times the session and lights three LEDs:
+              <strong>green</strong> at the start, <strong>yellow</strong> after one hour, and
+              <strong>flashing red</strong> after two. I built and tested it one step at a time,
+              using 10- and 20-second limits so I didn&rsquo;t have to wait hours.</p>
+          </div>
+          <figure class="dp-diagram">
+            <svg viewBox="0 0 860 260" role="img" aria-labelledby="blockdiag-title" style="width:100%;height:auto;display:block">
           <title id="blockdiag-title">System block diagram: gaming PC sends start and stop messages over the network to a Raspberry Pi, which drives green, yellow and red LEDs</title>
           <defs>
             <marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
@@ -83,76 +82,66 @@
           <text x="430" y="230" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#4a5159">2. Timing</text>
           <text x="735" y="215" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#4a5159">3. Alert</text>
         </svg>
-        <figcaption>How the Screen-Time Alert works. Diagram by Thomas Nguyen.</figcaption>
-      </figure>
+            <figcaption>How it works. Diagram by Thomas Nguyen.</figcaption>
+          </figure>
+        </div>
 
-      <div class="prose">
-        <h3>The Process</h3>
-        <p>I built it in small steps and tested each one: set up the Pi, connected it to campus
-          Wi-Fi, wired one LED, then all three, wrote the timer program, and finally connected
-          it to my PC. I tested with 10- and 20-second limits so I didn&rsquo;t have to wait hours.</p>
+        <div class="dp-media">
+          <figure>
+            <video controls playsinline preload="metadata" poster="assets/img/demo-poster.jpg" src="assets/video/gaming-guardian-demo.mp4"></video>
+            <figcaption><strong>Demo:</strong> a game opens, then green, yellow, red.</figcaption>
+          </figure>
+          <figure>
+            <video controls playsinline preload="metadata" poster="assets/img/led-test-poster.jpg" src="assets/video/led-test.mp4"></video>
+            <figcaption>First test of all three LEDs.</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/img/pi-full-setup.jpg" alt="Raspberry Pi and breadboard on the desk below the gaming PC monitor, with Command Prompt sending test messages">
+            <figcaption>The Pi and LEDs next to my PC.</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/img/pi-gpio-wiring.jpg" alt="Jumper wires connected to the Raspberry Pi GPIO header next to the active cooler">
+            <figcaption>Wiring the GPIO pins.</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/img/pi-led-test-code.jpg" alt="Python LED test script open in the nano editor on the Raspberry Pi">
+            <figcaption>My first LED test script.</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/img/pi-network-error.jpg" alt="Terminal showing failed update errors on the campus network">
+            <figcaption>The network error that started it all.</figcaption>
+          </figure>
+        </div>
 
-        <h3>Roadblocks</h3>
-        <ul>
-          <li><strong>Network:</strong> my first update failed because the Pi wasn&rsquo;t
-            logged in to the campus network. I used a phone hotspot, then set up eduroam with
-            GT&rsquo;s installer.</li>
-          <li><strong>Wiring:</strong> I plugged every wire into the breadboard&rsquo;s power
-            rail, which connected all the pins together and nothing lit. Learning how the rails
-            are connected fixed it.</li>
-          <li><strong>Debugging:</strong> a missing colon, a <code>NameError</code> from a line that didn&rsquo;t paste correctly, a loose yellow LED, and a red light
-            that wouldn&rsquo;t flash each took testing one piece at a time to find.</li>
-        </ul>
-        <p>I also dropped a planned buzzer because no makerspace had one, which kept the circuit simpler.</p>
-      </div>
+        <div class="dp-cards">
+          <div class="dp-card">
+            <h3>Roadblocks</h3>
+            <ul>
+              <li><strong>Network:</strong> the Pi couldn&rsquo;t update until I set up campus eduroam.</li>
+              <li><strong>Wiring:</strong> every wire in the power rail shorted the pins together.</li>
+              <li><strong>Code:</strong> a missing colon, a <code>NameError</code>, and a red LED that wouldn&rsquo;t flash.</li>
+              <li><strong>Parts:</strong> no buzzer was available, so I kept it to LEDs.</li>
+            </ul>
+          </div>
+          <div class="dp-card">
+            <h3>Skills Gained</h3>
+            <ul>
+              <li>Breadboard circuits and current-limiting resistors</li>
+              <li>Raspberry Pi GPIO control</li>
+              <li>Python timers, threads, and sockets</li>
+              <li>Linux and enterprise Wi-Fi setup</li>
+              <li>Debugging hardware and software step by step</li>
+            </ul>
+          </div>
+          <div class="dp-card">
+            <h3>Final Thoughts</h3>
+            <p>The light works because it is in the room, not on the screen. I found I enjoy where
+              code meets real hardware, and it made the circuits side of ECE feel concrete.</p>
+            <p><strong>Next:</strong> start both scripts at boot and add a small display for session time.</p>
+          </div>
+        </div>
+      </section>
 
-      <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin:1.5rem 0">
-        <figure style="margin:0">
-          <img src="assets/img/pi-full-setup.jpg" alt="Raspberry Pi and breadboard on the desk below the gaming PC monitor, with Command Prompt sending test messages">
-          <figcaption>The Pi and LEDs next to my PC.</figcaption>
-        </figure>
-        <figure style="margin:0">
-          <img src="assets/img/pi-gpio-wiring.jpg" alt="Jumper wires connected to the Raspberry Pi GPIO header next to the active cooler">
-          <figcaption>Wiring the GPIO pins.</figcaption>
-        </figure>
-        <figure style="margin:0">
-          <img src="assets/img/pi-led-test-code.jpg" alt="Python LED test script open in the nano editor on the Raspberry Pi">
-          <figcaption>My first LED test script.</figcaption>
-        </figure>
-        <figure style="margin:0">
-          <img src="assets/img/pi-network-error.jpg" alt="Terminal showing failed update errors on the campus network">
-          <figcaption>The network error that started it all.</figcaption>
-        </figure>
-      </div>
-
-      <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(220px,300px));justify-content:center;gap:1.5rem;margin:1.5rem 0">
-        <figure style="margin:0">
-          <video controls playsinline preload="metadata" poster="assets/img/demo-poster.jpg" src="assets/video/gaming-guardian-demo.mp4" style="width:100%;border-radius:10px;background:#000"></video>
-          <figcaption>The finished system: opening a game turns the light green, then yellow, then flashing red (test limits in seconds).</figcaption>
-        </figure>
-        <figure style="margin:0">
-          <video controls playsinline preload="metadata" poster="assets/img/led-test-poster.jpg" src="assets/video/led-test.mp4" style="width:100%;border-radius:10px;background:#000"></video>
-          <figcaption>First test of all three LEDs.</figcaption>
-        </figure>
-      </div>
-
-      <div class="prose">
-        <h3>Skills Gained</h3>
-        <ul>
-          <li>Building breadboard circuits and choosing current-limiting resistors</li>
-          <li>Controlling hardware with Raspberry Pi GPIO pins</li>
-          <li>Writing Python programs with timers and threads</li>
-          <li>Sending messages between two devices over a network (sockets)</li>
-          <li>Setting up Linux and connecting to an enterprise Wi-Fi network</li>
-          <li>Debugging hardware and software one step at a time</li>
-        </ul>
-
-        <h3>Final Thoughts</h3>
-        <p>The light works because it is in the room, not on the screen. This project showed me
-          I enjoy the point where code meets real hardware, and it made the circuits side of
-          ECE feel concrete. Next, I want the scripts to start on their own at boot and add a
-          small display that shows my session time.</p>
-      </div>
       <div class="prose" id="pc-build">
         <h2>Gaming PC Build</h2>
         <p>This is the first computer I ever built, and it is the PC the Screen-Time Alert
