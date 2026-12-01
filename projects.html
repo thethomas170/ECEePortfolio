@@ -100,13 +100,17 @@
           <li><strong>Wiring:</strong> I plugged every wire into the breadboard&rsquo;s power
             rail, which connected all the pins together and nothing lit. Learning how the rails
             are connected fixed it.</li>
-          <li><strong>Debugging:</strong> a missing colon, a loose yellow LED, and a red light
+          <li><strong>Debugging:</strong> a missing colon, a <code>NameError</code> from a line that didn&rsquo;t paste correctly, a loose yellow LED, and a red light
             that wouldn&rsquo;t flash each took testing one piece at a time to find.</li>
         </ul>
         <p>I also dropped a planned buzzer because no makerspace had one, which kept the circuit simpler.</p>
       </div>
 
       <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin:1.5rem 0">
+        <figure style="margin:0">
+          <img src="assets/img/pi-full-setup.jpg" alt="Raspberry Pi and breadboard on the desk below the gaming PC monitor, with Command Prompt sending test messages">
+          <figcaption>The Pi and LEDs next to my PC.</figcaption>
+        </figure>
         <figure style="margin:0">
           <img src="assets/img/pi-gpio-wiring.jpg" alt="Jumper wires connected to the Raspberry Pi GPIO header next to the active cooler">
           <figcaption>Wiring the GPIO pins.</figcaption>
@@ -121,12 +125,16 @@
         </figure>
       </div>
 
-      <!-- DEMO VIDEO: replace this comment with your video, e.g.
-      <figure>
-        <video controls src="assets/video/demo.mp4" style="width:100%;border-radius:10px"></video>
-        <figcaption>Opening a game turns the alert on: green, yellow, then flashing red.</figcaption>
-      </figure>
-      -->
+      <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(220px,300px));justify-content:center;gap:1.5rem;margin:1.5rem 0">
+        <figure style="margin:0">
+          <video controls playsinline preload="metadata" poster="assets/img/demo-poster.jpg" src="assets/video/gaming-guardian-demo.mp4" style="width:100%;border-radius:10px;background:#000"></video>
+          <figcaption>The finished system: opening a game turns the light green, then yellow, then flashing red (test limits in seconds).</figcaption>
+        </figure>
+        <figure style="margin:0">
+          <video controls playsinline preload="metadata" poster="assets/img/led-test-poster.jpg" src="assets/video/led-test.mp4" style="width:100%;border-radius:10px;background:#000"></video>
+          <figcaption>First test of all three LEDs.</figcaption>
+        </figure>
+      </div>
 
       <div class="prose">
         <h3>Skills Gained</h3>
